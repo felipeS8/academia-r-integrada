@@ -470,6 +470,7 @@ function explainCheck(result,i,code,rows){
  }
  if(type==='internal')return 'No se pudo comprobar esta ejecución. Vuelve a intentarlo.'
  if(type==='header'&&cur().final&&!ans().retry)return 'Revisa los datos de partida. Crea primero los objetos indicados con los nombres, columnas y valores del enunciado. Ejecuta esas líneas antes de los cálculos.'
+ if(type==='header'&&n===2&&k===2)return 'Mantén los datos originales entre comillas. Convierte los textos en números en una nueva línea con as.numeric(datos) y guarda el resultado en valores.'
  if(type==='header')return 'Conserva los datos iniciales tal como aparecen en el editor. Usa Restaurar para recuperarlos. Puedes cambiar las líneas de cálculo.'
  if(type==='plot')return 'Comprueba los datos y el orden de los ejes en plot(). Incluye main, xlab e ylab con texto.'
  if(type==='transfer')return 'El resultado cambia de forma incorrecta al variar los datos. Evita escribir directamente cifras, posiciones o nombres esperados. Calcula desde las columnas originales.'
@@ -787,7 +788,9 @@ function diagnostic37(obj,rows,code){
  if(/\[\s*\d+\s*:\s*\d+\s*\]/.test(code)&&[7,9,13].includes(n))return 'Si buscabas una celda, separa fila y columna con coma. Dos puntos generan una secuencia de posiciones.'
  if(obj==='corte')return 'Comprueba la columna y expresa el percentil como una proporción. Conserva el resultado de quantile() sin redondearlo antes de filtrar.'
  if(obj==='lider'||obj==='mejor')return 'Distingue el valor máximo, su posición y la etiqueta asociada. Usa la posición para consultar el vector solicitado.'
- return diagnostic37(obj,rows,code)
+ if(obj==='final'&&n===0)return 'El total inicial corresponde al grupo original. Suma las personas extra al grupo y vuelve a calcular el total con tres unidades por persona.'
+ if(obj==='borde'&&n===1)return 'La raíz cuadrada da un lado del cuadrado. El borde completo tiene cuatro lados de esa longitud.'
+ return 'Revisa '+obj+'. '+cur().hint
 }
 
 function draw(){
